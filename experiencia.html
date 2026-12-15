@@ -1,86 +1,881 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comprar vuelve a ser una experiencia - Cajas Repostería</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mis 10 Años · Mariannys | Invitación Gótica</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel Decorative, Playfair Display y Courier Prime para estética Merlina -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08070c',
+            midnight: '#110e1b',
+            velvet: '#1b1429',
+            royal: '#6d28d9',
+            amethyst: '#9333ea',
+            orchid: '#c084fc',
+            lilac: '#e9d5ff',
+            silvermist: '#cbd5e1',
+          },
+          fontFamily: {
+            gothic: ['"Cinzel Decorative"', 'serif'],
+            seriftitle: ['"Cinzel"', 'serif'],
+            typewriter: ['"Courier Prime"', 'monospace'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            purpleGlow: '0 0 25px rgba(147, 51, 234, 0.35)',
+            sealGlow: '0 0 35px rgba(168, 85, 247, 0.65)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base y textura gótica sutil */
+    body {
+      background-color: #050408;
+      color: #f3e8ff;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fondo con patrón damasco / vitral gótico sutil */
+    .gothic-bg-pattern {
+      background-color: #09070e;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(126, 34, 206, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(88, 28, 135, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 70%, rgba(107, 33, 168, 0.16) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(168, 85, 247, 0.025) 0px,
+          rgba(168, 85, 247, 0.025) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+    }
+
+    /* Marco de arco ojival gótico */
+    .gothic-arch {
+      border-radius: 50% 50% 1.25rem 1.25rem / 28% 28% 1.25rem 1.25rem;
+      border: 1.5px solid rgba(192, 132, 252, 0.38);
+      box-shadow:
+        inset 0 0 30px rgba(109, 40, 217, 0.32),
+        0 10px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Animaciones suaves */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(168, 85, 247, 0.55); }
+      50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(192, 132, 252, 0.9); }
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-seal {
+      animation: pulseSeal 2.6s ease-in-out infinite;
+    }
+
+    .metallic-purple-text {
+      background: linear-gradient(90deg, #e9d5ff 0%, #c084fc 30%, #ffffff 50%, #a855f7 70%, #e9d5ff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    .reveal-section {
+      animation: fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sello de lacre realista en CSS + SVG */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #9333ea 0%, #581c87 58%, #2e1065 100%);
+      border: 3px solid rgba(216, 180, 254, 0.45);
+      box-shadow:
+        inset 0 3px 8px rgba(243, 232, 255, 0.35),
+        inset 0 -5px 10px rgba(15, 5, 29, 0.85),
+        0 12px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Separador ornamental */
+    .gothic-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .gothic-divider::before,
+    .gothic-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.55), transparent);
+    }
+
+    /* Transición del sobre inicial */
+    #envelope-overlay {
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Personalización de scrollbar para vista desktop */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09070e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #581c87;
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex justify-center items-start bg-[#040307] selection:bg-purple-700 selection:text-white">
 
-    <header>
-        <nav>
-            <div class="logo">Cajas Repostería</div>
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="experiencia.html">Cómo Comprar</a></li>
-                <li><a href="precios.html">Precios</a></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- Contenedor Mobile-First (ocupa 100% en móvil y simula pantalla móvil elegante en escritorio) -->
+  <div class="relative w-full max-w-[440px] min-h-screen gothic-bg-pattern shadow-[0_0_60px_rgba(88,28,135,0.3)] border-x border-purple-900/30 overflow-hidden">
 
-    <div class="container">
-        <h1>Comprar vuelve a ser una experiencia</h1>
+    <!-- =========================================================
+         PANTALLA INICIAL: SOBRE GÓTICO CON SELLO DE LACRE
+    ========================================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex justify-center items-center bg-[#06050a]/95 backdrop-blur-md px-5">
+      <div class="relative w-full max-w-[400px] rounded-3xl bg-gradient-to-b from-[#161024] via-[#0d0a14] to-[#140e22] border border-purple-500/35 p-7 text-center shadow-[0_0_50px_rgba(109,40,217,0.45)] overflow-hidden">
+        
+        <!-- Telarañas decorativas en esquinas -->
+        <svg class="absolute top-0 left-0 w-24 h-24 text-purple-400/25 pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <path d="M0 0 L100 0 M0 0 L0 100 M0 0 L75 75 M0 0 L92 38 M0 0 L38 92" stroke="currentColor" stroke-width="1"/>
+          <path d="M22 0 Q18 18 0 22 M44 0 Q36 36 0 44 M68 0 Q54 54 0 68 M90 0 Q72 72 0 90" stroke="currentColor" stroke-width="0.9"/>
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-24 h-24 text-purple-400/25 rotate-180 pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <path d="M0 0 L100 0 M0 0 L0 100 M0 0 L75 75 M0 0 L92 38 M0 0 L38 92" stroke="currentColor" stroke-width="1"/>
+          <path d="M22 0 Q18 18 0 22 M44 0 Q36 36 0 44 M68 0 Q54 54 0 68 M90 0 Q72 72 0 90" stroke="currentColor" stroke-width="0.9"/>
+        </svg>
 
-        <!-- Filosofía de Atención -->
-        <section style="max-width: 800px; margin: 0 auto 4rem auto; text-align: center;">
-            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">
-                Nuestra prioridad no es vender de forma masiva a miles de clientes sin conocer sus historias. Preferimos enfocar toda nuestra energía en brindar una <strong>atención postventa excepcional</strong> y responder con máxima rapidez a cada persona que confía en nosotros.
-            </p>
-            <div class="card-border" style="background: rgba(255, 255, 255, 0.05);">
-                <h3>¿Por qué no usamos carrito de compra automático?</h3>
-                <p>
-                    Prescindimos del carrito automatizado para asegurar un <strong>trato directo, humano y cercano</strong>. Cada repostera tiene requerimientos de empaque distintos, y este canal nos permite asesorarte, resolver dudas técnicas de medidas y adaptar cada pedido exactamente a lo que tus preparaciones necesitan.
-                </p>
-            </div>
-        </section>
+        <!-- Silueta de murciélago superior -->
+        <div class="flex justify-center mb-3">
+          <svg class="w-12 h-7 text-purple-400 animate-float" viewBox="0 0 64 32" fill="currentColor">
+            <path d="M32 10c-2-4-5-6-5-6l-1 5c-4-3-11-5-18-2 3 2 5 6 4 10 3-1 6 0 8 3 3-2 7-2 9 1 1 2 3 3 3 3s2-1 3-3c2-3 6-3 9-1 2-3 5-4 8-3-1-4 1-8 4-10-7-3-14-1-18 2l-1-5s-3 2-5 6z"/>
+          </svg>
+        </div>
 
-        <!-- Paso a Paso de Compra -->
-        <section>
-            <h2>¿Cómo es el proceso de compra?</h2>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number">1</div>
-                    <h3>Nos contactas</h3>
-                    <p>Escríbenos por WhatsApp o correo contándonos qué tipo de postres o tortas preparas.</p>
-                </div>
+        <p class="font-typewriter text-xs uppercase tracking-[0.25em] text-purple-300/80 mb-2">
+          Academia Nunca Más · Invitación Oficial
+        </p>
 
-                <div class="step-card">
-                    <div class="step-number">2</div>
-                    <h3>Asesoría Personalizada</h3>
-                    <p>Evaluamos tus requerimientos y te mostramos las opciones de cajas y medidas ideales para tus productos.</p>
-                </div>
+        <h2 class="font-gothic text-2xl text-white tracking-wide leading-snug mb-3">
+          Tienes una invitación sombría
+        </h2>
 
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <h3>Confirmación y Procesamiento</h3>
-                    <p>Aceptas el pedido, lo procesamos de inmediato y coordinamos la entrega en Santiago o despacho a regiones.</p>
-                </div>
-            </div>
-        </section>
+        <p class="font-typewriter text-xs text-purple-200/75 leading-relaxed mb-7 px-2">
+          “No suelo disfrutar de las reuniones sociales… pero esta celebración exige tu presencia.”
+        </p>
 
-        <!-- Secciones Recomendadas (Compromiso + FAQ) -->
-        <section class="grid-3" style="margin-top: 4rem;">
-            <div class="card-border" style="text-align: center;">
-                <h3>⏱️ Compromiso de Respuesta</h3>
-                <p>Valoramos tu tiempo. Te respondemos por WhatsApp en menos de <strong>30 minutos</strong> dentro del horario hábil.</p>
-            </div>
+        <!-- Botón Sello de Lacre -->
+        <div class="flex flex-col items-center justify-center">
+          <button
+            id="open-seal-btn"
+            type="button"
+            aria-label="Abrir invitación de cumpleaños de Mariannys"
+            class="wax-seal animate-seal w-28 h-28 rounded-full flex flex-col items-center justify-center cursor-pointer active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <span class="font-gothic text-3xl text-purple-100 drop-shadow">M</span>
+            <span class="font-seriftitle text-[9px] tracking-[0.22em] uppercase text-purple-200/90 mt-0.5">10 Años</span>
+          </button>
 
-            <div class="card-border" style="text-align: center;">
-                <h3>📦 Acompañamiento Postventa</h3>
-                <p>Si tienes cualquier duda con el armado de las cajas o el transporte de tus tortas, nuestro equipo te asistirá paso a paso.</p>
-            </div>
-
-            <div class="card-border" style="text-align: center;">
-                <h3>📐 Asesoría en Medidas</h3>
-                <p>¿Tienes dudas de qué caja le sirve a tu molde? Nos das el diámetro y alto de tu torta y te indicamos la caja exacta.</p>
-            </div>
-        </section>
+          <span class="mt-4 font-typewriter text-xs text-purple-300 animate-pulse">
+            ✦ Toca el sello para romper el lacre ✦
+          </span>
+        </div>
+      </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Cajas para Tortas y Postres — Santiago de Chile</p>
-    </footer>
+    <!-- =========================================================
+         BOTÓN FLOTANTE DE AUDIO AMBIENTAL (MELODÍA GÓTICA SINTETIZADA)
+    ========================================================== -->
+    <button
+      id="audio-toggle-btn"
+      type="button"
+      title="Activar o silenciar melodía gótica"
+      class="fixed top-4 right-4 z-40 flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#161026]/90 backdrop-blur-md border border-purple-500/40 text-purple-200 text-xs font-typewriter shadow-lg active:scale-95 transition"
+    >
+      <span id="audio-icon">🔇</span>
+      <span id="audio-label">Música</span>
+    </button>
 
+    <!-- =========================================================
+         CONTENIDO PRINCIPAL DE LA INVITACIÓN
+    ========================================================== -->
+    <main id="main-invitation" class="relative pb-12">
+
+      <!-- Decoración Superior: Telarañas en ambas esquinas -->
+      <svg class="absolute top-0 left-0 w-32 h-32 text-purple-400/20 pointer-events-none z-10" viewBox="0 0 120 120" fill="none">
+        <path d="M0 0 L120 0 M0 0 L0 120 M0 0 L90 90 M0 0 L110 45 M0 0 L45 110" stroke="currentColor" stroke-width="1"/>
+        <path d="M25 0 Q20 20 0 25 M50 0 Q40 40 0 50 M78 0 Q62 62 0 78 M106 0 Q85 85 0 106" stroke="currentColor" stroke-width="0.9"/>
+      </svg>
+      <svg class="absolute top-0 right-0 w-32 h-32 text-purple-400/20 -scale-x-100 pointer-events-none z-10" viewBox="0 0 120 120" fill="none">
+        <path d="M0 0 L120 0 M0 0 L0 120 M0 0 L90 90 M0 0 L110 45 M0 0 L45 110" stroke="currentColor" stroke-width="1"/>
+        <path d="M25 0 Q20 20 0 25 M50 0 Q40 40 0 50 M78 0 Q62 62 0 78 M106 0 Q85 85 0 106" stroke="currentColor" stroke-width="0.9"/>
+      </svg>
+
+      <!-- =======================================================
+           1. SECCIÓN HERO (ARCO GÓTICO + NOMBRE + EDAD)
+      ======================================================== -->
+      <section class="relative pt-14 px-5 pb-8 text-center">
+        <!-- Marco ojival gótico -->
+        <div class="gothic-arch relative bg-gradient-to-b from-[#1a112c]/90 via-[#0f0b18]/95 to-[#160f26]/90 px-5 pt-10 pb-9 overflow-hidden">
+          
+          <!-- Resplandor luna llena morada de fondo -->
+          <div class="absolute top-8 left-1/2 -translate-x-1/2 w-44 h-44 rounded-full bg-purple-600/20 blur-2xl pointer-events-none"></div>
+
+          <!-- Siluetas de murciélagos volando -->
+          <div class="relative flex justify-between items-center px-3 mb-2 opacity-80">
+            <svg class="w-8 h-4 text-purple-300 animate-float" style="animation-delay: 0.3s" viewBox="0 0 64 32" fill="currentColor">
+              <path d="M32 10c-2-4-5-6-5-6l-1 5c-4-3-11-5-18-2 3 2 5 6 4 10 3-1 6 0 8 3 3-2 7-2 9 1 1 2 3 3 3 3s2-1 3-3c2-3 6-3 9-1 2-3 5-4 8-3-1-4 1-8 4-10-7-3-14-1-18 2l-1-5s-3 2-5 6z"/>
+            </svg>
+            <span class="font-typewriter text-[11px] uppercase tracking-[0.28em] text-purple-300/90">
+              Estás cordialmente citado
+            </span>
+            <svg class="w-7 h-4 text-purple-400 animate-float" style="animation-delay: 1.2s" viewBox="0 0 64 32" fill="currentColor">
+              <path d="M32 10c-2-4-5-6-5-6l-1 5c-4-3-11-5-18-2 3 2 5 6 4 10 3-1 6 0 8 3 3-2 7-2 9 1 1 2 3 3 3 3s2-1 3-3c2-3 6-3 9-1 2-3 5-4 8-3-1-4 1-8 4-10-7-3-14-1-18 2l-1-5s-3 2-5 6z"/>
+            </svg>
+          </div>
+
+          <!-- Emblema central gótico: Vitral / Cuervo & Corona 10 -->
+          <div class="relative mx-auto my-4 w-32 h-32 rounded-full border border-purple-400/40 bg-gradient-to-b from-purple-950/80 to-black flex flex-col items-center justify-center shadow-purpleGlow">
+            <!-- Anillo interior punteado -->
+            <div class="absolute inset-1.5 rounded-full border border-dashed border-purple-400/35"></div>
+            <!-- Silueta estilizada de trenzas + cuello blanco estilo Merlina -->
+            <svg class="w-20 h-20 text-purple-200" viewBox="0 0 100 100" fill="none">
+              <!-- Aura luna -->
+              <circle cx="50" cy="46" r="30" fill="rgba(168, 85, 247, 0.16)" />
+              <!-- Cabello y trenzas -->
+              <path d="M32 42 C32 23, 68 23, 68 42 L70 64 L63 64 L61 48 L39 48 L37 64 L30 64 Z" fill="#09070d" stroke="#c084fc" stroke-width="1.3"/>
+              <!-- Trenza izquierda -->
+              <path d="M33 64 Q30 70 34 75 Q30 80 34 86" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Trenza derecha -->
+              <path d="M67 64 Q70 70 66 75 Q70 80 66 86" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Rostro pálido estilizado -->
+              <path d="M38 40 C38 54, 62 54, 62 40 C62 30, 38 30, 38 40 Z" fill="#f5ebff"/>
+              <!-- Flequillo oscuro -->
+              <path d="M38 38 C42 33, 47 36, 50 32 C53 36, 58 33, 62 38 C60 28, 40 28, 38 38 Z" fill="#09070d"/>
+              <!-- Ojos expresivos serios -->
+              <circle cx="44.5" cy="42" r="2" fill="#1e1035"/>
+              <circle cx="55.5" cy="42" r="2" fill="#1e1035"/>
+              <!-- Cuello puntiagudo icónico -->
+              <path d="M40 54 L50 61 L44 66 L37 58 Z" fill="#ffffff" stroke="#a855f7" stroke-width="0.8"/>
+              <path d="M60 54 L50 61 L56 66 L63 58 Z" fill="#ffffff" stroke="#a855f7" stroke-width="0.8"/>
+              <!-- Vestido negro/morado -->
+              <path d="M36 59 L64 59 L70 86 L30 86 Z" fill="#130d21" stroke="#9333ea" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <!-- Título Principal -->
+          <p class="font-seriftitle text-xs uppercase tracking-[0.35em] text-purple-300 mt-3">
+            Mis Sombríos
+          </p>
+
+          <div class="my-1 flex items-center justify-center gap-3">
+            <span class="h-[1px] w-8 bg-purple-400/50"></span>
+            <span class="font-gothic text-5xl font-black text-white drop-shadow-[0_0_16px_rgba(168,85,247,0.8)]">
+              10
+            </span>
+            <span class="font-seriftitle text-lg tracking-[0.2em] uppercase text-purple-200">
+              Años
+            </span>
+            <span class="h-[1px] w-8 bg-purple-400/50"></span>
+          </div>
+
+          <h1 class="font-gothic text-3xl sm:text-4xl font-black tracking-wider metallic-purple-text uppercase mt-1 mb-4">
+            Mariannys
+          </h1>
+
+          <!-- Frase estilo Merlina -->
+          <div class="relative mx-auto max-w-xs rounded-2xl bg-black/55 border border-purple-500/25 px-4 py-3.5">
+            <p class="font-typewriter text-xs text-purple-100/90 leading-relaxed italic">
+              “No suelo celebrar absolutamente nada… pero cumplir 10 años merece una sombría excepción. Ven bajo tu propio riesgo.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separador Ornamental -->
+      <div class="gothic-divider px-8 my-2">
+        <span class="text-purple-400 text-sm">❖</span>
+      </div>
+
+      <!-- =======================================================
+           2. CUENTA REGRESIVA EN VIVO (26 DIC 2026 - 18:00 HRS)
+      ======================================================== -->
+      <section class="px-5 py-6 text-center">
+        <p class="font-typewriter text-[11px] uppercase tracking-[0.24em] text-purple-300/85 mb-1">
+          El reloj avanza hacia la oscuridad
+        </p>
+        <h2 class="font-seriftitle text-xl font-bold text-white tracking-wider mb-4">
+          Falta muy poco
+        </h2>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2.5">
+          <div class="rounded-2xl bg-gradient-to-b from-[#1d1430] to-[#0e0a17] border border-purple-500/35 py-3.5 px-1 shadow-purpleGlow">
+            <span id="cd-days" class="block font-gothic text-2xl text-white">00</span>
+            <span class="block font-typewriter text-[10px] uppercase tracking-widest text-purple-300 mt-1">Días</span>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-b from-[#1d1430] to-[#0e0a17] border border-purple-500/35 py-3.5 px-1 shadow-purpleGlow">
+            <span id="cd-hours" class="block font-gothic text-2xl text-white">00</span>
+            <span class="block font-typewriter text-[10px] uppercase tracking-widest text-purple-300 mt-1">Horas</span>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-b from-[#1d1430] to-[#0e0a17] border border-purple-500/35 py-3.5 px-1 shadow-purpleGlow">
+            <span id="cd-minutes" class="block font-gothic text-2xl text-white">00</span>
+            <span class="block font-typewriter text-[10px] uppercase tracking-widest text-purple-300 mt-1">Min</span>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-b from-[#1d1430] to-[#0e0a17] border border-purple-500/35 py-3.5 px-1 shadow-purpleGlow">
+            <span id="cd-seconds" class="block font-gothic text-2xl text-purple-300">00</span>
+            <span class="block font-typewriter text-[10px] uppercase tracking-widest text-purple-300 mt-1">Seg</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="hidden mt-3 font-typewriter text-xs text-purple-300"></p>
+      </section>
+
+      <!-- =======================================================
+           3. DETALLES DEL EVENTO (FECHA, HORA Y DIRECCIÓN)
+      ======================================================== -->
+      <section class="px-5 py-4 space-y-3.5">
+        <div class="text-center mb-4">
+          <p class="font-typewriter text-[11px] uppercase tracking-[0.24em] text-purple-300/80">
+            Coordenadas del encuentro
+          </p>
+          <h2 class="font-seriftitle text-xl font-bold text-white tracking-wider">
+            Cuándo & Dónde
+          </h2>
+        </div>
+
+        <!-- Tarjeta Fecha y Hora -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Fecha -->
+          <div class="rounded-2xl bg-[#130e20]/90 border border-purple-500/30 p-4 text-center shadow-md">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-full bg-purple-900/50 border border-purple-400/30 flex items-center justify-center text-purple-300">
+              <!-- Ícono Calendario -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </div>
+            <p class="font-typewriter text-[11px] uppercase tracking-widest text-purple-300">Sábado</p>
+            <p class="font-gothic text-2xl text-white my-0.5">26 DIC</p>
+            <p class="font-typewriter text-xs text-purple-200/80">2026</p>
+          </div>
+
+          <!-- Hora -->
+          <div class="rounded-2xl bg-[#130e20]/90 border border-purple-500/30 p-4 text-center shadow-md">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-full bg-purple-900/50 border border-purple-400/30 flex items-center justify-center text-purple-300">
+              <!-- Ícono Reloj -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p class="font-typewriter text-[11px] uppercase tracking-widest text-purple-300">Hora</p>
+            <p class="font-gothic text-2xl text-white my-0.5">6:00 PM</p>
+            <p class="font-typewriter text-xs text-purple-200/80">18:00 hrs</p>
+          </div>
+        </div>
+
+        <!-- Tarjeta Dirección + Mapa Interactivo -->
+        <div class="rounded-3xl bg-[#130e20]/95 border border-purple-500/35 p-5 shadow-purpleGlow">
+          <div class="flex items-start gap-3.5 mb-4">
+            <div class="w-11 h-11 shrink-0 rounded-2xl bg-purple-900/60 border border-purple-400/35 flex items-center justify-center text-purple-200">
+              <!-- Ícono Ubicación -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-typewriter text-[11px] uppercase tracking-widest text-purple-300">
+                Mansión del Evento
+              </p>
+              <h3 class="font-seriftitle text-base font-bold text-white leading-snug">
+                Cruchaga Montt 602
+              </h3>
+              <p class="font-typewriter text-xs text-purple-200/80">
+                Quinta Normal, Santiago
+              </p>
+            </div>
+          </div>
+
+          <!-- Mapa incrustado con filtro oscuro gótico -->
+          <div class="relative w-full h-44 rounded-2xl overflow-hidden border border-purple-500/30 mb-4 bg-[#0b0812]">
+            <iframe
+              title="Mapa Cruchaga Montt 602, Quinta Normal"
+              src="https://maps.google.com/maps?q=Cruchaga%20Montt%20602%2C%20Quinta%20Normal%2C%20Chile&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0 filter invert-[90%] hue-rotate-[235deg] contrast-[105%]"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <!-- Botones de navegación -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Cruchaga+Montt+602,+Quinta+Normal,+Chile"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-purple-700 hover:bg-purple-600 active:scale-95 text-white font-typewriter text-xs font-bold transition shadow-md"
+            >
+              <span>📍 Google Maps</span>
+            </a>
+            <a
+              href="https://waze.com/ul?q=Cruchaga%20Montt%20602%2C%20Quinta%20Normal%2C%20Chile"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#221838] hover:bg-[#2c1f47] border border-purple-400/40 active:scale-95 text-purple-100 font-typewriter text-xs font-bold transition"
+            >
+              <span>🧭 Abrir Waze</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           4. CÓDIGO DE VESTIMENTA & ORÁCULO DE "DEDOS" (THING)
+      ======================================================== -->
+      <section class="px-5 py-4 space-y-4">
+        <!-- Dress Code -->
+        <div class="rounded-3xl bg-gradient-to-r from-[#181028] to-[#110c1c] border border-purple-500/30 p-5 text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/80 border border-purple-400/30 text-[11px] font-typewriter uppercase tracking-widest text-purple-300 mb-2">
+            <span>🖤 Código de Vestimenta</span>
+          </div>
+          <h3 class="font-seriftitle text-lg font-bold text-white mb-1.5">
+            Negro, Morado o Gótico Chic
+          </h3>
+          <p class="font-typewriter text-xs text-purple-200/80 leading-relaxed">
+            Los colores alegres y brillantes podrían causar alergia a la anfitriona. ¡Ven con tu mejor atuendo oscuro!
+          </p>
+        </div>
+
+        <!-- Easter Egg Interactivo: Consulta a Dedos (Thing) -->
+        <div class="rounded-3xl bg-[#130d21] border border-purple-500/35 p-5 text-center relative overflow-hidden">
+          <div class="flex flex-col items-center">
+            <!-- Ilustración SVG estilizada de "Dedos" -->
+            <div id="thing-icon-box" class="w-16 h-16 rounded-2xl bg-purple-950/80 border border-purple-400/40 flex items-center justify-center mb-3 shadow-purpleGlow transition-transform duration-300">
+              <svg class="w-10 h-10 text-purple-200" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Mano estilizada caminando -->
+                <path d="M22 34 V16 a2.5 2.5 0 0 1 5 0 V30" />
+                <path d="M27 30 V12 a2.5 2.5 0 0 1 5 0 V30" />
+                <path d="M32 30 V14 a2.5 2.5 0 0 1 5 0 V31" />
+                <path d="M37 31 V19 a2.5 2.5 0 0 1 5 0 V36 c0 8 -5 14 -13 14 h-4 c-6 0 -10 -4 -11 -10 l-2 -8 a2.5 2.5 0 0 1 4.8 -1.2 L20 36" />
+                <!-- Costuras icónicas en la muñeca/dorso -->
+                <path d="M24 41 h10 M26 39 v4 M31 39 v4" stroke="#c084fc" stroke-width="1.6"/>
+              </svg>
+            </div>
+
+            <h3 class="font-seriftitle text-base font-bold text-white">
+              ¿Dudas sobre la fiesta? Pregúntale a Dedos
+            </h3>
+            <p id="thing-message" class="font-typewriter text-xs text-purple-200/90 mt-2 min-h-[38px] flex items-center justify-center px-2 italic">
+              “Toca el botón para que Dedos te dé una advertencia... digo, un consejo.”
+            </p>
+
+            <button
+              id="ask-thing-btn"
+              type="button"
+              class="mt-3 px-4 py-2.5 rounded-xl bg-purple-900/70 hover:bg-purple-800 border border-purple-400/40 text-purple-100 font-typewriter text-xs font-bold active:scale-95 transition"
+            >
+              🖐️ Consultar a Dedos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separador Ornamental -->
+      <div class="gothic-divider px-8 my-3">
+        <span class="text-purple-400 text-sm">🕷️</span>
+      </div>
+
+      <!-- =======================================================
+           5. CONFIRMACIÓN DE ASISTENCIA (RSVP INTERACTIVO)
+      ======================================================== -->
+      <section id="rsvp-section" class="px-5 pt-4 pb-6">
+        <div class="rounded-3xl bg-gradient-to-b from-[#19112b] to-[#0f0b18] border border-purple-500/40 p-6 shadow-purpleGlow">
+          <div class="text-center mb-5">
+            <p class="font-typewriter text-[11px] uppercase tracking-[0.24em] text-purple-300">
+              Pacto de Asistencia
+            </p>
+            <h2 class="font-gothic text-2xl text-white mt-1">
+              Confirma tu presencia
+            </h2>
+            <p class="font-typewriter text-xs text-purple-200/75 mt-1">
+              Completa tus datos para generar tu pase gótico o enviarlo directo por WhatsApp.
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="space-y-4">
+            <!-- Nombre del invitado -->
+            <div>
+              <label for="guest-name" class="block font-typewriter text-xs text-purple-200 mb-1.5">
+                Tu Nombre y Apellido *
+              </label>
+              <input
+                id="guest-name"
+                type="text"
+                required
+                placeholder="Ej: Sofía Villalobos"
+                class="w-full rounded-xl bg-[#09070f] border border-purple-500/40 px-4 py-3 text-sm text-white placeholder-purple-400/40 font-typewriter focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400"
+              />
+            </div>
+
+            <!-- Cantidad de asistentes -->
+            <div>
+              <label for="guest-count" class="block font-typewriter text-xs text-purple-200 mb-1.5">
+                ¿Cuántos asisten?
+              </label>
+              <select
+                id="guest-count"
+                class="w-full rounded-xl bg-[#09070f] border border-purple-500/40 px-4 py-3 text-sm text-white font-typewriter focus:outline-none focus:border-purple-400"
+              >
+                <option value="1 persona">1 persona (Solo yo)</option>
+                <option value="2 personas">2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5 o más personas">5 o más personas</option>
+              </select>
+            </div>
+
+            <!-- Mensaje opcional -->
+            <div>
+              <label for="guest-note" class="block font-typewriter text-xs text-purple-200 mb-1.5">
+                Mensaje sombrío para Mariannys (opcional)
+              </label>
+              <textarea
+                id="guest-note"
+                rows="2"
+                placeholder="Ej: ¡Ahí estaremos vestidos de negro!"
+                class="w-full rounded-xl bg-[#09070f] border border-purple-500/40 px-4 py-2.5 text-sm text-white placeholder-purple-400/40 font-typewriter focus:outline-none focus:border-purple-400"
+              ></textarea>
+            </div>
+
+            <!-- Botón Generar Pase Digital -->
+            <button
+              type="submit"
+              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-600 hover:to-purple-500 text-white font-seriftitle text-sm font-bold tracking-wider uppercase shadow-lg active:scale-[0.98] transition cursor-pointer"
+            >
+              ✦ Confirmar y Obtener Pase ✦
+            </button>
+
+            <!-- Botón Compartir / Enviar por WhatsApp -->
+            <button
+              id="whatsapp-rsvp-btn"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl bg-[#161024] hover:bg-[#1f1633] border border-purple-400/40 text-purple-200 font-typewriter text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer"
+            >
+              <span>💬 Enviar confirmación por WhatsApp</span>
+            </button>
+          </form>
+
+          <!-- Pase Digital Generado al Confirmar -->
+          <div id="guest-pass-container" class="hidden mt-6 rounded-2xl bg-[#0a0712] border-2 border-dashed border-purple-400/60 p-4 text-center relative">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-700/40 border border-purple-400/40 font-typewriter text-[10px] uppercase tracking-widest text-purple-200 mb-2">
+              Pase Oficial · Nunca Más
+            </span>
+            <h3 id="pass-guest-name" class="font-gothic text-lg text-white"></h3>
+            <p id="pass-guest-count" class="font-typewriter text-xs text-purple-300 mt-0.5"></p>
+            <div class="my-3 border-t border-purple-500/25 pt-2.5 font-typewriter text-[11px] text-purple-200/85 space-y-0.5">
+              <p>🎂 Cumpleaños N°10 de Mariannys</p>
+              <p>📅 Sábado 26 Dic 2026 · 6:00 PM</p>
+              <p>📍 Cruchaga Montt 602, Quinta Normal</p>
+            </div>
+            <p class="font-typewriter text-[10px] text-purple-400">
+              ¡Toma una captura de pantalla de tu pase!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PIE DE PÁGINA
+      ======================================================== -->
+      <footer class="px-6 pt-2 pb-6 text-center">
+        <p class="font-gothic text-sm text-purple-300/90 tracking-widest">
+          MARIANNYS · X AÑOS
+        </p>
+        <p class="font-typewriter text-[11px] text-purple-400/65 mt-1">
+          26 de Diciembre de 2026 · Quinta Normal
+        </p>
+      </footer>
+
+    </main>
+
+    <!-- Notificación Toast sin alert() -->
+    <div
+      id="toast-notification"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] rounded-2xl bg-[#1f1436] border border-purple-400/60 px-4 py-3 text-center font-typewriter text-xs text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300"
+    ></div>
+
+  </div>
+
+  <!-- =========================================================
+       LÓGICA INTERACTIVA (SOBRE, AUDIO WEB API, COUNTDOWN, DEDOS, RSVP)
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------
+      // 1. UTILIDAD DE NOTIFICACIÓN ELEGANTE (SIN ALERT)
+      // -------------------------------------------------------
+      const toastEl = document.getElementById('toast-notification');
+      let toastTimeout;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'pointer-events-none');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100');
+        }, 3400);
+      }
+
+      // -------------------------------------------------------
+      // 2. SINTETIZADOR DE MELODÍA GÓTICA (WEB AUDIO API)
+      //    Genera una cajita musical / clavecín oscuro sin depender
+      //    de archivos externos que puedan fallar.
+      // -------------------------------------------------------
+      let audioCtx = null;
+      let isPlayingMusic = false;
+      let melodyInterval = null;
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioIcon = document.getElementById('audio-icon');
+      const audioLabel = document.getElementById('audio-label');
+
+      // Notas en frecuencia Hz (melodía estilo vals gótico en Mi menor)
+      const gothicNotes = [
+        329.63, 493.88, 392.00, 329.63, // E4, B4, G4, E4
+        523.25, 493.88, 392.00, 369.99, // C5, B4, G4, F#4
+        329.63, 493.88, 392.00, 329.63, // E4, B4, G4, E4
+        311.13, 369.99, 246.94, 0       // D#4, F#4, B3, silencio
+      ];
+      let noteIndex = 0;
+
+      function playMusicBoxNote(freq) {
+        if (!freq || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.58);
+        } catch (e) {
+          // Ignorar si el navegador restringe audio
+        }
+      }
+
+      function startGothicMusic() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          if (isPlayingMusic) return;
+
+          isPlayingMusic = true;
+          audioIcon.textContent = '🎵';
+          audioLabel.textContent = 'Sonando';
+
+          playMusicBoxNote(gothicNotes[noteIndex]);
+          noteIndex = (noteIndex + 1) % gothicNotes.length;
+
+          melodyInterval = setInterval(() => {
+            if (!isPlayingMusic) return;
+            playMusicBoxNote(gothicNotes[noteIndex]);
+            noteIndex = (noteIndex + 1) % gothicNotes.length;
+          }, 460);
+        } catch (err) {
+          isPlayingMusic = false;
+        }
+      }
+
+      function stopGothicMusic() {
+        isPlayingMusic = false;
+        clearInterval(melodyInterval);
+        audioIcon.textContent = '🔇';
+        audioLabel.textContent = 'Música';
+      }
+
+      audioToggleBtn.addEventListener('click', () => {
+        if (isPlayingMusic) {
+          stopGothicMusic();
+        } else {
+          startGothicMusic();
+        }
+      });
+
+      // -------------------------------------------------------
+      // 3. APERTURA DEL SELLO DE LACRE
+      // -------------------------------------------------------
+      const envelopeOverlay = document.getElementById('envelope-overlay');
+      const openSealBtn = document.getElementById('open-seal-btn');
+
+      openSealBtn.addEventListener('click', () => {
+        envelopeOverlay.classList.add('opened');
+        startGothicMusic();
+      });
+
+      // -------------------------------------------------------
+      // 4. CUENTA REGRESIVA EN VIVO (26 DIC 2026 - 18:00 HRS CHILE)
+      // -------------------------------------------------------
+      const targetDate = new Date('2026-12-26T18:00:00-03:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const cdStatus = document.getElementById('countdown-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          cdStatus.textContent = '¡La sombría celebración de Mariannys ha comenzado!';
+          cdStatus.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // -------------------------------------------------------
+      // 5. ORÁCULO DE "DEDOS" (THING)
+      // -------------------------------------------------------
+      const thingTips = [
+        '“Llega puntual a las 6:00 PM. La impuntualidad es una tortura que ni siquiera yo apruebo.”',
+        '“Si vistes de negro o morado, tendrás el respeto inmediato de toda la familia Addams.”',
+        '“Trae mucha energía... pero por favor, no sonrías demasiado en las fotos.”',
+        '“Cruchaga Montt 602 estará lleno de misterios, música y pastel para celebrar los 10 años de Mariannys.”',
+        '“No olvides confirmar tu asistencia abajo antes de que anochezca.”'
+      ];
+      let lastTipIndex = -1;
+      const askThingBtn = document.getElementById('ask-thing-btn');
+      const thingMessage = document.getElementById('thing-message');
+      const thingIconBox = document.getElementById('thing-icon-box');
+
+      askThingBtn.addEventListener('click', () => {
+        let nextIndex;
+        do {
+          nextIndex = Math.floor(Math.random() * thingTips.length);
+        } while (nextIndex === lastTipIndex);
+        lastTipIndex = nextIndex;
+
+        thingIconBox.classList.add('scale-110', '-rotate-6');
+        setTimeout(() => thingIconBox.classList.remove('scale-110', '-rotate-6'), 260);
+        thingMessage.textContent = thingTips[nextIndex];
+      });
+
+      // -------------------------------------------------------
+      // 6. FORMULARIO RSVP + PASE DIGITAL + WHATSAPP
+      // -------------------------------------------------------
+      const rsvpForm = document.getElementById('rsvp-form');
+      const guestNameInput = document.getElementById('guest-name');
+      const guestCountInput = document.getElementById('guest-count');
+      const guestNoteInput = document.getElementById('guest-note');
+      const passContainer = document.getElementById('guest-pass-container');
+      const passGuestName = document.getElementById('pass-guest-name');
+      const passGuestCount = document.getElementById('pass-guest-count');
+      const whatsappBtn = document.getElementById('whatsapp-rsvp-btn');
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = guestNameInput.value.trim();
+        const count = guestCountInput.value;
+
+        if (!name) {
+          showToast('Por favor escribe tu nombre para emitir tu pase.');
+          guestNameInput.focus();
+          return;
+        }
+
+        passGuestName.textContent = name;
+        passGuestCount.textContent = `Invitado(s): ${count}`;
+        passContainer.classList.remove('hidden');
+        passContainer.classList.add('reveal-section');
+        showToast('¡Pase gótico generado! Nos vemos el 26 de diciembre.');
+      });
+
+      whatsappBtn.addEventListener('click', () => {
+        const name = guestNameInput.value.trim() || 'Un invitado sombrío';
+        const count = guestCountInput.value;
+        const note = guestNoteInput.value.trim();
+
+        let text = `🖤 *CONFIRMACIÓN - 10 AÑOS DE MARIANNYS* 🕷️\n\n`;
+        text += `Hola, soy *${name}* y confirmo mi asistencia (${count}) para el *Sábado 26 de diciembre a las 6:00 PM* en Cruchaga Montt 602, Quinta Normal.`;
+        if (note) {
+          text += `\n\nMensaje para Mariannys: _"${note}"_`;
+        }
+
+        const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+    });
+  </script>
 </body>
 </html>
